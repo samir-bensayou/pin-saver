@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pin Saver</title>
+  <link rel="stylesheet" href="sidepanel.css">
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <span class="logo"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11"/><path d="m7 11 5 5 5-5"/><path d="M5 20h14"/></svg></span>
+      <h1>Pin Saver</h1>
+    </div>
+    <span id="count" class="chip" hidden>0 pins</span>
+  </header>
+
+  <main id="empty" class="empty" hidden>
+    <div class="empty-ico">📌</div>
+    <h2 id="emptyTitle">Open Pinterest to start</h2>
+    <p id="emptyText">Pin Saver wakes up on pinterest.com.</p>
+    <button class="btn primary" id="btnOpen">Open Pinterest</button>
+  </main>
+
+  <section id="app" hidden>
+    <div class="toolbar">
+      <span id="selText">0 selected</span>
+      <div>
+        <button class="link" id="btnSelAll">Select all</button>
+        <button class="link" id="btnClear">Clear</button>
+      </div>
+    </div>
+    <div class="gridwrap">
+      <div id="grid" class="grid"></div>
+      <p id="gridHint" class="hint" hidden>No pins yet.<br>Scroll the Pinterest page a little, or use “All pins”.</p>
+    </div>
+  </section>
+
+  <footer id="foot" hidden>
+    <div id="prog" class="prog" hidden>
+      <div class="bar"><i id="barFill"></i></div>
+      <div class="prog-row">
+        <span id="progText"></span>
+        <span><button class="link" id="btnRetry" hidden>Retry failed</button><button class="link" id="btnCancel">Cancel</button></span>
+      </div>
+    </div>
+
+    <div class="row history-row">
+      <label class="switch history-switch">
+        <span>Skip already downloaded</span>
+        <input type="checkbox" id="skip" checked><i></i>
+      </label>
+      <button class="link" id="btnClearHistory" hidden>Clear history</button>
+    </div>
+
+    <div class="tabs" id="tabs">
+      <button data-t="sel" class="on">Selected</button>
+      <button data-t="all">All pins</button>
+    </div>
+
+    <div id="paneSel" class="pane">
+      <button class="btn primary" id="btnSel" disabled>Download selected</button>
+      <p class="sub" id="selHint">Tap pins above to select them.</p>
+    </div>
+
+    <div id="paneAll" class="pane" hidden>
+      <div class="row">
+        <span class="label">Type</span>
+        <div class="seg" id="seg">
+          <button data-m="all" class="on">Both</button>
+          <button data-m="images">Images</button>
+          <button data-m="videos">Videos</button>
+        </div>
+      </div>
+      <label class="row switch">
+        <span>Auto-scroll to load more pins</span>
+        <input type="checkbox" id="auto" checked><i></i>
+      </label>
+      <button class="btn primary" id="btnAll">Download all</button>
+    </div>
+
+    <p class="note">Saved in Downloads / Pinterest</p>
+  </footer>
+
+  <script src="sidepanel.js"></script>
+</body>
+</html>

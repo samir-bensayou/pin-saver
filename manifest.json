@@ -1,0 +1,48 @@
+{
+  "manifest_version": 3,
+  "name": "Pin Saver – Pinterest Downloader",
+  "version": "1.2.0",
+  "description": "Download Pinterest videos and images with one click, or in bulk from a side panel.",
+  "minimum_chrome_version": "116",
+  "permissions": ["sidePanel", "downloads", "scripting", "storage"],
+  "host_permissions": [
+    "https://*.pinterest.com/*",
+    "https://*.pinterest.fr/*",
+    "https://*.pinterest.co.uk/*",
+    "https://*.pinterest.de/*",
+    "https://*.pinterest.es/*",
+    "https://*.pinterest.it/*",
+    "https://*.pinterest.ca/*",
+    "https://*.pinterest.jp/*",
+    "https://*.pinterest.com.au/*",
+    "https://*.pinterest.com.mx/*",
+    "https://*.pinterest.nl/*",
+    "https://*.pinterest.pt/*",
+    "https://*.pinimg.com/*"
+  ],
+  "background": { "service_worker": "background.js" },
+  "action": { "default_title": "Open Pin Saver" },
+  "side_panel": { "default_path": "sidepanel.html" },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://*.pinterest.com/*",
+        "https://*.pinterest.fr/*",
+        "https://*.pinterest.co.uk/*",
+        "https://*.pinterest.de/*",
+        "https://*.pinterest.es/*",
+        "https://*.pinterest.it/*",
+        "https://*.pinterest.ca/*",
+        "https://*.pinterest.jp/*",
+        "https://*.pinterest.com.au/*",
+        "https://*.pinterest.com.mx/*",
+        "https://*.pinterest.nl/*",
+        "https://*.pinterest.pt/*"
+      ],
+      "js": ["resolver.js", "content.js"],
+      "css": ["content.css"],
+      "run_at": "document_idle"
+    }
+  ],
+  "icons": { "16": "icons/16.png", "48": "icons/48.png", "128": "icons/128.png" }
+}
