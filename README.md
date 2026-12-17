@@ -56,3 +56,7 @@ Current version: **1.2.0** — adds *Skip already downloaded* with local history
 ---
 
 Made by [Samir Bensayou](https://github.com/samir-bensayou). Issues and feature requests are welcome!
+
+## License
+
+[MIT](LICENSE)
