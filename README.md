@@ -22,6 +22,10 @@ No accounts, no watermarks, no third-party servers: everything runs locally in y
 
 ## 🚀 Install
 
+### Chrome Web Store (recommended)
+
+[**Install Pin Saver from the Chrome Web Store**](https://chromewebstore.google.com/detail/pin-saver-%E2%80%93-pinterest-dow/hiihjadofidheifmkoofghpmdckcjjhb)
+
 ### From source (developer mode)
 
 1. Clone or download this repository:
